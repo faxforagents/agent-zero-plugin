@@ -45,5 +45,5 @@ jobs:
           fetch .coding-agent/a0-plugins https://github.com/agent0ai/a0-plugins.git "$A0_PLUGINS_COMMIT"
           mkdir -p .coding-agent/tmp
       - run: pip install -r tests/requirements.txt
-      - run: python -m playwright install chromium
+      - run: python -m playwright install --only-shell chromium
       - run: python -m pytest -v -rP -p no:cacheprovider --basetemp=.coding-agent/tmp/pytest tests
